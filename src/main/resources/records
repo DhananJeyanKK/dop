@@ -1,0 +1,82 @@
+Records :
+
+	• Records is final class. As it's final class. It can't have any Subclass. It extends Record implicitly.
+
+	• Records can implement Interfaces.
+
+	• We should prefer Composition over inheritance. It's a classic design principle.
+
+	• Records is a exact fit for above statement because it can't extend any class or a record. This means it enforces Composition over inheritance.
+
+	• Records offer buy 1 and get 5 free :p
+
+		○ We will have canonical constructor automatically.
+
+		○ toString method available automatically for us.
+
+		○ Getters for the components (fields) - When you access a field we don't access it getFirstName - It works with record.firstName without getXXX. It deviates from convention but how does it help is follows :
+			§ Person.stream().map(person->getFirstName) -- map of getfirstName
+			§ Person.stream().map(person->firstName) -- map of firstName
+
+		○ Equals method - compares every single fields.
+
+		○ hashCode method
+
+
+Records & Immutability :
+
+What is immutable is both safe to share & safe to copy.
+
+	• Records are immutable - It is up to us to make sure they are.
+		○ String - Immutable, StringBuilder - Mutable. When a record takes StringBuilder as argument or mutable collection like List<String> then We will be able to change it further. This is bad idea.
+
+	• Make sure your record is creating using String, primitives, other immutable instances/classes, other-well created records.
+
+	• Records takes a List<String> - then we will be able to add a element. That's why we should we have compact constructor and change it to immutableList.
+
+
+Records - What to be aware of.
+
+	• Records offers default canonical constructor. We should not write a Canonical constructor unless we need one.
+
+	• Don't write the canonical constructor.
+
+	When do we have need to write a constructor.
+		1. Data cleansing or Data transforming.
+		2. Data validation.
+
+	Data Validation :
+
+		○ Why ? It violates the principle of DRY - Don't Repeat Yourself.  Meaning, We write the constructor and we initialize the fields.
+
+		○ What should we do is write a Compact constructor.
+
+	Data Cleansing or Data Transformation :
+
+		Record Location(double lat, double lon) {
+		        Public Location{
+		                Throw validation
+		        }
+
+		        This.lon = (int)(on * 100) / 100; - When you do this - it doesn't work because we are trying to change the final value.
+
+		        Where can I change the final field then?
+		                It can be changed in 3 places
+		                        1. Changing at the point of declaration.
+		                        2. Initializer block
+		                        3. Any of the constructor but not in compact constructor.
+		}
+
+	Compact constructor
+
+		○ This is really not a constructor. It is just a interceptor between the caller and canonical constructor.
+		○ New Location(…) ----------> Compact Cons. ---------------> Canonical Cons.
+		○ This is a middle agent which transforms data and validates.
+		○ So in above box, We should remove this keyword. It becomes lon = (int) (lon * 100) / 100. The parameter value is final we do the same here. We are not changing the value after assigning to the records.
+
+
+Records as Tuples:
+
+	Java doen't have tuples but it has indirectly the same by using record.
+
+	Let say a method and inside a method you can have anonymous inner class record - use it as tuples.
